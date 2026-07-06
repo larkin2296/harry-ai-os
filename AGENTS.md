@@ -18,6 +18,8 @@ When introducing a new capability, begin with design documentation. Explain the 
 
 Implementation should follow architecture, not define it accidentally.
 
+For major architectural changes, use the RFC process before implementation work begins.
+
 ## Stay Model-Agnostic
 
 Do not assume one assistant is the default. Codex, Claude Code, ChatGPT, Cursor, Gemini CLI, local models, and future systems should be peers in the design.
@@ -65,10 +67,10 @@ Assistants should make their work easy for humans to audit.
 Before completing work in this repository, an assistant should check:
 
 - Does this change support the open-source framework goal?
+- Does this change require an RFC before implementation?
 - Is it model-agnostic?
 - Is it implementation-agnostic?
 - Is the documentation clear enough for a new contributor?
 - Is future validation considered?
 - Are assumptions and tradeoffs visible?
 - Did the change avoid unnecessary implementation?
-

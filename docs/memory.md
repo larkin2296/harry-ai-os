@@ -10,6 +10,10 @@ Without memory, assistants repeat context gathering and lose important decisions
 
 The project should make memory useful without making it mysterious.
 
+Memory should be treated as one provider of context, not as the whole context system.
+
+Before memory affects assistant behavior, a future Context Layer should be able to evaluate whether the memory is relevant, scoped, fresh, and trustworthy enough for the current task.
+
 ## Memory Types
 
 Future memory specifications may include:
@@ -46,9 +50,10 @@ Retrieval should be selective.
 
 A future memory layer should prefer a small set of relevant memories over a large pile of loosely related context.
 
+Retrieved memory should preserve provenance when it is injected into task context.
+
 ## Correction and Forgetting
 
 Memory must support correction and removal.
 
 Open-source users and teams need confidence that incorrect or outdated memory can be changed without editing hidden model state.
-

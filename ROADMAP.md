@@ -25,14 +25,19 @@ Success criteria:
 - future implementation work has a stable design foundation
 - no AI logic or runtime code is introduced
 
-## M2: Core Specifications
+## M2: Architecture and RFC Process
 
-Purpose: define formal contracts for the major cognitive capabilities.
+Purpose: establish the design process and begin core architecture discussion through RFCs before implementation.
 
 Planned work:
 
+- establish the RFC process
+- require accepted RFCs before major implementation
+- open RFC-0001 for the Context Layer
+- review whether the existing architecture has the right boundaries
 - define a skill specification format
 - define memory taxonomy, scope rules, and provenance requirements
+- define context provider concepts and context budget questions
 - define planner inputs, outputs, and lifecycle
 - define portable graph concepts
 - define review check categories
@@ -40,6 +45,9 @@ Planned work:
 
 Success criteria:
 
+- major architecture changes have a documented proposal path
+- RFCs can remain unresolved without blocking useful discussion
+- Context Layer is either accepted, revised, or rejected with documented reasoning
 - contributors can write a skill specification without inventing structure
 - memory behavior can be discussed without binding to a database
 - planning and graph concepts are clear before runtime implementation
@@ -118,4 +126,3 @@ Success criteria:
 - contributors can extend the project safely
 - maintainers can evolve the architecture without breaking compatibility unexpectedly
 - the project becomes a reusable framework for the wider AI assistant ecosystem
-

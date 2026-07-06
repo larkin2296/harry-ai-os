@@ -9,6 +9,7 @@ This project is being designed as an open-source framework for reusable AI assis
 ```text
 .
 ├── docs/              # Foundational design documents
+│   └── rfcs/          # RFC process and design proposals
 ├── skills/            # Future skill specifications
 ├── memory/            # Future memory specifications and examples
 ├── graph/             # Future graph and workflow specifications
@@ -34,6 +35,8 @@ Before adding implementation, contributors should define:
 - how it remains model-agnostic
 - how it remains implementation-agnostic
 - how it can eventually be tested
+
+Major architectural changes should begin as RFCs under [docs/rfcs/](docs/rfcs/). Accepted RFCs allow implementation work to start; Draft RFCs are design discussion, not permission to implement.
 
 ## Writing Style
 
@@ -75,6 +78,8 @@ When documenting a future feature, distinguish:
 - proposed behavior
 - open questions
 - future implementation options
+
+For major changes, use the RFC process rather than spreading design decisions across unrelated documents.
 
 ## Skill Conventions
 
@@ -135,8 +140,8 @@ A pull request should explain:
 - what changed
 - why it changed
 - which milestone or concept it supports
+- whether an RFC is required or already exists
 - whether the change is documentation-only or includes implementation
 - how the change can be reviewed
 
 For early milestones, documentation-only pull requests are expected and encouraged.
-

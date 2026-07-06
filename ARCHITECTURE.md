@@ -6,6 +6,7 @@ The most important architectural decision is separation of concerns:
 
 - the **core specification** defines what the system means
 - **capability modules** define reusable behavior
+- the **context layer** defines how task-relevant information is selected, prioritized, filtered, compressed, and injected
 - **runtime adapters** connect those capabilities to specific assistants and tools
 - **validation** proves that capabilities behave as documented
 
@@ -16,6 +17,7 @@ No assistant, model provider, or workflow engine owns the architecture.
 - **Model-agnostic**: the system must not depend on one model family or provider.
 - **Implementation-agnostic**: LangGraph, custom runtimes, local scripts, hosted services, and future engines should all be possible.
 - **Docs first**: new behavior begins as design documentation before implementation.
+- **RFC-governed**: major architectural changes should be proposed and reviewed through RFCs before implementation.
 - **Capability-oriented**: skills, memory, planning, graph execution, and review should be independently understandable and testable.
 - **Composable**: capabilities should combine through clear contracts, not shared hidden prompt state.
 - **Auditable**: important behavior should be inspectable by maintainers and contributors.
@@ -36,7 +38,7 @@ No assistant, model provider, or workflow engine owns the architecture.
                                │
 ┌──────────────────────────────▼──────────────────────────────┐
 │ Cognitive Core Specification                                 │
-│ Skills, memory, planner, graph, review, principles            │
+│ Context, skills, memory, planner, graph, review, principles   │
 └──────────────────────────────┬──────────────────────────────┘
                                │
 ┌──────────────────────────────▼──────────────────────────────┐
@@ -60,6 +62,8 @@ It should eventually answer:
 
 - What is a skill?
 - What is memory?
+- What is context?
+- How is context assembled from providers?
 - What is a plan?
 - What is a graph node or transition?
 - What must review verify?
@@ -67,6 +71,35 @@ It should eventually answer:
 - How does a runtime prove conformance?
 
 The core specification should remain small. It should define stable boundaries and extension points rather than every possible implementation detail.
+
+## RFC Process
+
+Major architectural changes should move through the RFC process before implementation.
+
+RFCs are used to challenge assumptions, compare alternatives, expose unresolved questions, and record design decisions. They are especially important for changes that affect core concepts such as context, skills, memory, planning, graph semantics, review, runtime compatibility, and assistant adapters.
+
+Accepted RFCs permit implementation work. Draft RFCs are discussion artifacts, not binding architecture.
+
+The RFC index is maintained in [docs/rfcs/README.md](docs/rfcs/README.md).
+
+## Context Layer
+
+The Context Layer is a proposed architectural boundary for assembling task-relevant information.
+
+It should answer:
+
+- Which providers may supply context?
+- Which context is relevant to the current task?
+- How should context be prioritized?
+- What should be filtered out?
+- What should be compressed?
+- How should memory and skills be injected?
+- How should token budget be managed across assistants?
+- How should context decisions be reviewed?
+
+The Context Layer is not a memory store, not a planner, and not a prompt template. It is the layer that turns candidate information into a controlled context package for planning, execution, or review.
+
+This concept is currently proposed in [RFC-0001: Context Layer](docs/rfcs/RFC-0001-context-layer.md). Until the RFC is accepted, the Context Layer should be treated as an architectural candidate rather than a finalized contract.
 
 ## Skills
 
@@ -84,6 +117,8 @@ A mature skill should include:
 
 Skills should not be giant prompts. They should be structured specifications that assistants and runtimes can interpret consistently.
 
+Skill guidance may later be injected through the Context Layer, but skill selection and skill execution should not be hidden inside ad hoc prompt assembly.
+
 ## Memory
 
 Memory is explicit context that survives beyond a single assistant turn or task. It must be scoped, inspectable, and correctable.
@@ -98,9 +133,13 @@ The architecture should support multiple memory types:
 
 Memory must include provenance. A runtime should be able to explain where a memory came from, when it was last updated, and why it was retrieved.
 
+Memory should be treated as a context provider, not as context itself. Retrieved memory should pass through explicit relevance, scope, freshness, and provenance checks before it influences assistant behavior.
+
 ## Planner
 
 The planner turns goals into ordered work. It should coordinate context, available skills, memory, constraints, tools, and review expectations.
+
+The planner should not become the only owner of context assembly. It may request additional context, but context selection, filtering, compression, and injection need reviewable boundaries.
 
 The planner is not necessarily an autonomous agent loop. It can be as simple as a documented planning protocol or as sophisticated as a graph-backed runtime.
 
@@ -124,6 +163,7 @@ The graph layer represents work as nodes, transitions, state, and dependencies. 
 Graph concepts may include:
 
 - task nodes
+- context assembly nodes
 - review nodes
 - memory retrieval nodes
 - skill execution nodes
@@ -188,4 +228,3 @@ Each extension should document its contract, compatibility expectations, and val
 - **Documentation sprawl**: if every idea becomes a document without hierarchy, the project becomes difficult to navigate.
 
 The design should actively resist these risks.
-

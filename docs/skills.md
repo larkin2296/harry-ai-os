@@ -4,6 +4,8 @@ Skills are reusable capability specifications.
 
 They describe specialized work an assistant can perform when a task matches a defined scope. A skill should improve consistency without binding the project to one model, assistant, or runtime.
 
+Skills may eventually act as context providers by supplying task-relevant procedure, constraints, and examples. That does not mean skills should become prompt blobs. Skill injection should remain explicit and reviewable.
+
 ## What a Skill Is
 
 A skill is a documented capability that includes:
@@ -48,7 +50,7 @@ Future validation should answer:
 - Did the skill trigger at the right time?
 - Did it decline tasks outside its scope?
 - Did it request or use the right context?
+- Was skill guidance injected through an explicit context path?
 - Did it produce the expected artifact?
 - Did it respect constraints?
 - Did it work across more than one assistant?
-

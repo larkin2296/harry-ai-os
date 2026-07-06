@@ -14,6 +14,7 @@ It should catch:
 - architectural drift
 - unsupported claims
 - stale memory usage
+- missing or excessive context
 - unsafe assumptions
 - weak tests or validation
 - unclear documentation
@@ -34,6 +35,7 @@ Future review checks may include:
 
 - requirements coverage
 - evidence quality
+- context selection quality
 - architecture alignment
 - implementation independence
 - model independence
@@ -53,6 +55,8 @@ Good findings identify:
 - the affected artifact
 - the expected correction
 
+For context-related issues, review should be able to ask why a source was included, omitted, filtered, compressed, or injected.
+
 Review should not become vague criticism. It should improve the work.
 
 ## Review and Learning
@@ -60,4 +64,3 @@ Review should not become vague criticism. It should improve the work.
 Review findings may become future improvements to skills, memory, planner rules, graph design, or documentation.
 
 Learning from review should be deliberate and traceable.
-

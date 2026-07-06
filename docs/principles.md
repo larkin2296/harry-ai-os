@@ -26,6 +26,8 @@ Every significant feature should begin as documentation.
 
 Design documents should clarify the problem, contract, constraints, and validation strategy before code is added.
 
+Major architecture changes should move through the RFC process before implementation begins.
+
 ## Testable
 
 Capabilities should be independently verifiable.
@@ -45,4 +47,3 @@ The project should prefer visible reasoning structures, explicit provenance, cle
 The same cognitive layer should be usable across assistants and runtimes.
 
 Portability is a core requirement, not a future bonus.
-

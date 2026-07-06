@@ -9,7 +9,7 @@ The workflow model is a design target for future planners, graph runtimes, skill
 ```text
 Goal
   ↓
-Context and memory retrieval
+Context assembly
   ↓
 Skill selection
   ↓
@@ -34,7 +34,24 @@ The assistant should identify:
 - what must not be done
 - what information is missing
 
-## Context and Memory Retrieval
+## Context Assembly
+
+Context assembly determines which information becomes available for planning, execution, and review.
+
+It may draw from memory, skills, repository files, conversation state, tool output, and other providers. The important architectural point is that these sources should not inject themselves invisibly.
+
+Future context assembly should consider:
+
+- provider scope
+- relevance
+- priority
+- provenance
+- token budget
+- filtering
+- compression
+- memory and skill injection rules
+
+## Memory Retrieval
 
 Memory should be retrieved because it is relevant, not because it exists.
 
@@ -76,4 +93,3 @@ Review is part of the workflow, not an afterthought.
 Learning should be deliberate.
 
 Not every task should create durable memory. When memory is updated, it should have scope, provenance, and a reason to exist.
-
