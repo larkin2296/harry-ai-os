@@ -70,3 +70,7 @@ Completion
 - No external dependencies are required.
 - No runtime component calls an LLM.
 - No component assumes a specific assistant product.
+
+## Reuse by Other Runtimes
+
+The Runtime Kernel is shared infrastructure, not private to this runtime. The LangGraph runtime in `runtimes/langgraph/` reuses the kernel's registry, resolver, dispatcher, and executor for every lifecycle stage and is verified for parity against this reference runtime in `tests/`.

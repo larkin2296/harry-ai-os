@@ -4,8 +4,6 @@ This roadmap defines the staged evolution of Harry AI OS. The sequence is intent
 
 ## M1: Project Design
 
-Status: current milestone.
-
 Purpose: establish the project as an open-source AI operating system rather than a prompt repository or agent framework.
 
 Deliverables:
@@ -161,25 +159,62 @@ Success criteria:
 - no LangGraph, external orchestration library, or LLM provider is introduced
 - correctness and readability are prioritized over completeness
 
-## M6: Validation Framework
+## M6: LangGraph Runtime
 
-Purpose: make the specifications and reference runtime testable.
+Status: current milestone.
+
+Purpose: prove that the Runtime Kernel and the canonical lifecycle are portable across orchestration engines by implementing the first graph-backed runtime.
 
 Planned work:
 
-- add documentation linting rules
-- add schema validation for structured specifications when appropriate
-- add conformance fixtures for skills, memory, planners, review, execution, and artifacts
-- add example tasks that can be evaluated across assistants and runtimes
-- define compatibility levels for implementations
+- open and accept RFC-0002 for the portable graph contract and LangGraph runtime
+- define the implementation-neutral graph contract in `graph/`
+- implement the LangGraph runtime in `runtimes/langgraph/`, delegating all lifecycle behavior to the Runtime Kernel
+- add packaging with LangGraph as an optional dependency
+- add the first conformance test suite: reference runtime baseline plus parity tests between the two runtimes
+- add a runnable example demonstrating equivalent Completions
 
 Success criteria:
 
-- contributors can verify that specifications and interfaces remain coherent
-- runtime behavior can be reviewed against objective checks
-- test fixtures make assistant behavior comparable across hosts
+- the LangGraph runtime produces a Completion equivalent to the Runtime Kernel for the same components and goal
+- the reference runtime keeps its zero-dependency guarantee and its tests pass without LangGraph installed
+- no changes to the core specification, reference interfaces, or Runtime Kernel are required
+- no LLM or model provider is introduced
 
-## M7: Assistant Adapters
+## M7: Claude Runtime
+
+Purpose: introduce the first LLM-backed engine components using the Claude API.
+
+Planned work:
+
+- open RFC-0003 for LLM-backed engine components
+- implement ClaudePlanner, ClaudeExecutionEngine, and ClaudeReviewEngine against the existing IPlanner, IExecutionEngine, and IReviewEngine contracts
+- expose the Anthropic SDK as an optional dependency
+- verify the components work unchanged in both the reference runtime and the LangGraph runtime
+- test with mocked clients; provide a real-API example gated by an API key
+
+Success criteria:
+
+- intelligence lives in replaceable components, not in runtimes or the kernel
+- the same components plug into both runtimes without modification
+- no component becomes mandatory and no provider lock-in is introduced
+
+## M8: Codex Runtime
+
+Purpose: prove provider independence by implementing the same engine components against a second model provider.
+
+Planned work:
+
+- open RFC-0004 for the Codex engine components
+- implement CodexPlanner, CodexExecutionEngine, and CodexReviewEngine using the OpenAI SDK as an optional dependency
+- reuse the component patterns, tests, and examples established in M7
+
+Success criteria:
+
+- two independent LLM providers power the same contracts interchangeably
+- switching providers requires configuration, not architecture changes
+
+## M9: Assistant Adapters
 
 Purpose: make Harry AI OS usable across real assistant environments.
 
@@ -197,7 +232,7 @@ Success criteria:
 - adapter-specific behavior is isolated
 - assistant portability can be demonstrated with examples
 
-## M8: Ecosystem and Governance
+## M10: Ecosystem and Governance
 
 Purpose: prepare the project for broader open-source contribution and long-term maintenance.
 

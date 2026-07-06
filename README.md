@@ -96,12 +96,13 @@ Graph-based orchestration remains a future specification area, not a Phase 2.5 f
 ├── reference/         # Canonical reference behavior model
 ├── interfaces/        # Language-agnostic runtime interface contracts
 ├── runtime/           # Minimal framework-independent Python reference runtime
+├── runtimes/          # Graph-backed runtime implementations (LangGraph)
 ├── skills/            # Future skill specifications and examples
 ├── memory/            # Future memory schemas, policies, and examples
-├── graph/             # Future graph and workflow specifications
-├── examples/          # Future usage examples and reference scenarios
+├── graph/             # Portable graph contract for graph-backed runtimes
+├── examples/          # Usage examples and reference scenarios
 ├── scripts/           # Future project maintenance scripts
-├── tests/             # Future validation and conformance tests
+├── tests/             # Validation and conformance tests
 ├── AGENTS.md          # Collaboration principles for AI assistants
 ├── ARCHITECTURE.md    # System architecture
 ├── CONTRIBUTING.md    # Contribution guide
@@ -116,9 +117,11 @@ Graph-based orchestration remains a future specification area, not a Phase 2.5 f
 - **M3: Reference Model** - define canonical behavior for execution lifecycle, context building, planning, review, memory, providers, and artifacts.
 - **M4: Reference Interfaces** - define language-agnostic runtime contracts for capabilities, skills, context providers, memory, planning, review, execution, and artifacts.
 - **M5: Reference Runtime** - implement a minimal framework-independent Python runtime without LangGraph or LLM provider dependencies.
-- **M6: Validation Framework** - add conformance tests and documentation checks for core specifications and runtime behavior.
-- **M7: Assistant Adapters** - add adapters for selected host assistants and tools.
-- **M8: Ecosystem and Governance** - mature the project for community extension, versioning, compatibility, and governance.
+- **M6: LangGraph Runtime** - implement the first graph-backed runtime on the portable graph contract, reusing the Runtime Kernel, with parity tests.
+- **M7: Claude Runtime** - implement LLM-backed planner, execution, and review components against the Claude API as replaceable engine components.
+- **M8: Codex Runtime** - implement the same engine components against a second model provider to prove provider independence.
+- **M9: Assistant Adapters** - add adapters for selected host assistants and tools.
+- **M10: Ecosystem and Governance** - mature the project for community extension, versioning, compatibility, and governance.
 
 ## Specification
 
@@ -134,8 +137,15 @@ It is intentionally minimal and framework-independent. It implements the canonic
 
 The Runtime Kernel lives in [runtime/kernel/](runtime/kernel/). It is the canonical execution core for registration, discovery, dependency resolution, lifecycle orchestration, dispatch, and interface validation.
 
+The first graph-backed runtime lives in [runtimes/langgraph/](runtimes/langgraph/). It maps the portable graph contract in [graph/](graph/) onto LangGraph while delegating all lifecycle behavior to the Runtime Kernel. LangGraph is an optional dependency:
+
+```bash
+pip install -e ".[langgraph,dev]"
+pytest
+```
+
 ## Current Status
 
-The project now has architecture, specification, reference behavior, reference interfaces, and a minimal reference runtime.
+The project now has architecture, specification, reference behavior, reference interfaces, a minimal reference runtime, a portable graph contract, and a LangGraph runtime verified by parity tests against the reference runtime.
 
-There is still no LangGraph integration, production runtime, generated code, assistant adapter, or LLM provider dependency.
+There is still no LLM provider dependency, production runtime, generated code, or assistant adapter. LLM-backed engine components are planned for M7 and M8.

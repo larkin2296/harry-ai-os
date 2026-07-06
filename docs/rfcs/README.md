@@ -129,3 +129,10 @@ Numbers are assigned when an RFC is opened, not when it is accepted.
 | Superseded | Proposal has been replaced |
 | Implemented | Accepted design has corresponding implementation or validation |
 
+## Index
+
+| RFC | Title | Status |
+| --- | --- | --- |
+| [RFC-0001](RFC-0001-context-layer.md) | Context Layer | Draft |
+| [RFC-0002](RFC-0002-langgraph-runtime.md) | Portable Graph Contract and LangGraph Runtime | Accepted |
+

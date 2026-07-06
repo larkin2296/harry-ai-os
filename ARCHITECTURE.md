@@ -251,19 +251,17 @@ Adapters translate canonical entities into host-specific or runtime-specific int
 
 Adapters must preserve entity semantics. They may render Context, Plans, Skills, Memory-derived information, and Review findings for a host environment, but they must not redefine those entities.
 
-## Future LangGraph Integration
+## LangGraph Runtime
 
-LangGraph is a strong candidate for a future reference implementation because it supports graph-based workflows, state transitions, and agent orchestration.
+The LangGraph runtime is the first graph-backed runtime implementation. It was accepted through [RFC-0002](docs/rfcs/RFC-0002-langgraph-runtime.md) and lives in [runtimes/langgraph/](runtimes/langgraph/).
 
-However, Harry AI OS must not become a LangGraph-only project.
-
-LangGraph should be treated as:
+Harry AI OS is not a LangGraph project. LangGraph is treated as:
 
 - one runtime adapter
-- one reference implementation
-- one way to execute portable graph specifications
+- one implementation of the portable graph contract
+- an optional dependency that the core never requires
 
-The project should first define graph contracts in implementation-neutral terms. LangGraph integration can then map those contracts to LangGraph nodes, edges, state, reducers, and execution policies.
+The graph contract is defined in implementation-neutral terms in [graph/README.md](graph/README.md). The LangGraph runtime maps that contract onto LangGraph nodes, edges, and state while delegating all lifecycle behavior to the Runtime Kernel. Parity tests verify that it produces Completions equivalent to the reference runtime. Future graph runtimes can implement the same contract with other workflow engines.
 
 ## Extension Points
 

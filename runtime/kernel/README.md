@@ -42,6 +42,11 @@ Memory Update
 Completion
 ```
 
+## Consumers
+
+- `runtime/core/engine.py`: the reference runtime runs the kernel lifecycle directly.
+- `runtimes/langgraph/`: the LangGraph runtime wraps the kernel components in graph nodes and must stay in parity with the kernel lifecycle.
+
 ## Boundaries
 
 The kernel depends on runtime interfaces and models. Default implementations live outside the kernel and remain replaceable.
