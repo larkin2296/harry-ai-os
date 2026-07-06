@@ -10,6 +10,10 @@ This project is being designed as an open-source framework for reusable AI assis
 .
 ├── docs/              # Foundational design documents
 │   └── rfcs/          # RFC process and design proposals
+├── spec/              # Canonical Foundation Specification
+├── reference/         # Canonical reference behavior model
+├── interfaces/        # Language-agnostic runtime interface contracts
+├── runtime/           # Minimal framework-independent Python reference runtime
 ├── skills/            # Future skill specifications
 ├── memory/            # Future memory specifications and examples
 ├── graph/             # Future graph and workflow specifications
@@ -26,6 +30,8 @@ This project is being designed as an open-source framework for reusable AI assis
 ## Contribution Philosophy
 
 Harry AI OS is documentation-first and specification-first.
+
+Documents under `docs/` explain the system. Documents under `spec/` define the system. Documents under `reference/` define canonical behavior for conforming implementations. Documents under `interfaces/` define language-agnostic runtime contracts. Changes to entity meaning, lifecycle, relationships, interface contracts, or immutable principles should usually require an RFC.
 
 Before adding implementation, contributors should define:
 

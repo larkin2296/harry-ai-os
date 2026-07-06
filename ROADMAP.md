@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap defines six milestones for Harry AI OS. The sequence is intentionally documentation-first and specification-first.
+This roadmap defines the staged evolution of Harry AI OS. The sequence is intentionally documentation-first, specification-first, reference-model-first, and interface-first.
 
 ## M1: Project Design
 
@@ -53,44 +53,133 @@ Success criteria:
 - planning and graph concepts are clear before runtime implementation
 - review can be validated against documented expectations
 
-## M3: Validation Framework
+## M2.5: Foundation Specification
 
-Purpose: make the specifications testable.
+Purpose: define the canonical vocabulary, contracts, relationships, lifecycles, and responsibilities of Harry AI OS before implementation begins.
 
 Planned work:
 
-- add documentation linting rules
-- add schema validation for structured specifications
-- add conformance fixtures for skills, memory, planners, and review
-- add example tasks that can be evaluated across assistants
-- define compatibility levels for implementations
+- create the `spec/` directory as the normative specification surface
+- define immutable principles
+- define canonical terminology
+- define entity contracts for Capability, Skill, Provider, Context, Memory, Planner, Artifact, Review, and Adapter
+- define lifecycle stages shared by entities
+- define relationships between entities
+- align RFC-0001 with the Foundation Specification
+- update architecture documentation to distinguish explanation from specification
 
 Success criteria:
 
-- contributors can verify that a skill or memory document follows project conventions
-- changes can be reviewed against objective checks
-- test fixtures make assistant behavior comparable across hosts
+- multiple independent teams could read the specification and implement compatible runtimes
+- documentation and specification have clear responsibilities
+- core entities have explicit responsibilities and non-responsibilities
+- future implementation work has a conformance target
+- no runtime, LangGraph integration, Python, or executable code is introduced
 
-## M4: Reference Runtime
+## M3: Reference Model
+
+Purpose: define the canonical behavior of a conforming implementation without implementing a runtime.
+
+Planned work:
+
+- create the `reference/` directory as the reference behavior surface
+- define the canonical execution lifecycle from Goal to Completion
+- define reference behavior for Context assembly
+- define reference behavior for Planner decisions
+- define reference behavior for Review evaluation
+- define reference behavior for Memory retrieval and update
+- define reference behavior for Provider resolution
+- define reference behavior for Artifacts
+- update the Foundation Specification if the reference behavior exposes missing entities or weak boundaries
+
+Success criteria:
+
+- independent teams can understand how conforming implementations should behave
+- execution flow is defined without APIs, storage, file formats, or runtime mechanics
+- Context, Skills, Planner, Review, Memory, Providers, and Artifacts have clear behavioral roles
+- specification gaps exposed by the Reference Model are corrected
+- no runtime, LangGraph integration, Python, or executable code is introduced
+
+## M4: Reference Interfaces
+
+Purpose: define canonical language-agnostic contracts that every conforming runtime must implement or explicitly declare unsupported.
+
+Planned work:
+
+- create the `interfaces/` directory as the runtime contract surface
+- define ICapability
+- define ISkill
+- define IContextProvider
+- define IMemory
+- define IPlanner
+- define IReviewEngine
+- define IExecutionEngine
+- define IArtifact
+- introduce the Core Model as the first-class entity relationship specification
+- strengthen Skill metadata, capability, dependency, priority, constraint, and lifecycle requirements
+- formalize the Context lifecycle: Collect, Normalize, Rank, Filter, Compress, Inject, Use, Review, Expire, Record
+
+Success criteria:
+
+- future runtimes have language-agnostic conformance targets
+- interfaces define contracts without programming APIs or runtime implementation details
+- Core Model, Reference Model, and Reference Interfaces are aligned
+- Skill and Context specifications are strong enough to support interface conformance
+- no runtime, LangGraph integration, Python, or executable code is introduced
+
+## M5: Reference Runtime
 
 Purpose: implement a minimal runtime that exercises the core specifications without taking over the architecture.
 
 Planned work:
 
-- load skill specifications
-- retrieve scoped memory
-- run a basic planner protocol
-- execute simple workflow graphs
-- call review checks
-- produce traceable execution records
+- create the `runtime/` directory
+- create the Runtime Kernel as the shared execution core
+- implement entity registration
+- implement capability discovery
+- implement dependency resolution
+- implement lifecycle orchestration
+- implement execution dispatching
+- implement interface validation
+- implement framework-independent Python models for Goal, Capability, Artifact, Context, Plan, Review, and Memory records
+- implement Python ABCs for the reference interfaces
+- implement SimpleMemory
+- implement SimpleContextProvider
+- implement SimpleSkill
+- implement DefaultPlanner
+- implement DefaultExecutionEngine
+- implement DefaultReviewEngine
+- implement the canonical execution lifecycle from Goal to Completion
+- keep every default component replaceable
 
 Success criteria:
 
-- the runtime demonstrates the architecture end to end
+- the runtime demonstrates the specification, reference model, and interfaces end to end
+- future runtimes can reuse the Runtime Kernel instead of rebuilding orchestration
 - the runtime remains replaceable
-- implementation choices do not leak into the core specification
+- implementation choices do not leak into the core specification or reference interfaces
+- no LangGraph, external orchestration library, or LLM provider is introduced
+- correctness and readability are prioritized over completeness
 
-## M5: Assistant Adapters
+## M6: Validation Framework
+
+Purpose: make the specifications and reference runtime testable.
+
+Planned work:
+
+- add documentation linting rules
+- add schema validation for structured specifications when appropriate
+- add conformance fixtures for skills, memory, planners, review, execution, and artifacts
+- add example tasks that can be evaluated across assistants and runtimes
+- define compatibility levels for implementations
+
+Success criteria:
+
+- contributors can verify that specifications and interfaces remain coherent
+- runtime behavior can be reviewed against objective checks
+- test fixtures make assistant behavior comparable across hosts
+
+## M7: Assistant Adapters
 
 Purpose: make Harry AI OS usable across real assistant environments.
 
@@ -108,7 +197,7 @@ Success criteria:
 - adapter-specific behavior is isolated
 - assistant portability can be demonstrated with examples
 
-## M6: Ecosystem and Governance
+## M8: Ecosystem and Governance
 
 Purpose: prepare the project for broader open-source contribution and long-term maintenance.
 

@@ -8,6 +8,8 @@ This RFC proposes a Context Layer for Harry AI OS.
 
 The Context Layer would define how an assistant gathers, prioritizes, filters, compresses, and injects task-relevant context before planning and execution.
 
+After Phase 2.5, the Foundation Specification defines Context as a canonical entity. This RFC no longer proposes the existence of Context itself. It proposes the architectural boundary around Context assembly and provider composition.
+
 This RFC does not propose an implementation. It does not choose LangGraph, a vector database, a prompt format, a memory backend, or an assistant-specific context mechanism.
 
 ## Motivation
@@ -76,11 +78,11 @@ Context is not the same as a prompt. A prompt is one possible representation of 
 
 Context is not the same as planning. Planning uses context but should not silently define all context selection rules.
 
-## Context Providers
+## Providers and Context Provider Role
 
-A Context Provider is a source that can supply candidate context.
+A Provider is a canonical entity defined by the Foundation Specification. A Context Provider is not a separate entity; it is a Provider acting in the role of supplying candidate Context material.
 
-Possible providers include:
+Possible Provider roles include:
 
 - user input provider
 - conversation provider
@@ -93,7 +95,7 @@ Possible providers include:
 - external source provider
 - runtime state provider
 
-Providers should eventually declare:
+Providers acting in a Context role should eventually declare:
 
 - what kind of context they provide
 - retrieval conditions
@@ -322,4 +324,3 @@ This argues for a portable context model with adapter-specific rendering.
 Adopt Context Layer as a Draft architectural concept, not as an accepted implementation target.
 
 The project should continue discussing whether the boundary is clear enough. If accepted later, the next RFC should define a minimal provider contract and context metadata model.
-

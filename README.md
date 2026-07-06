@@ -35,7 +35,6 @@ The long-term goal is to let any compatible assistant load the same cognitive la
 
 ## Non-Goals
 
-- This milestone does not implement AI logic.
 - This repository is not a library of personal prompts.
 - This repository is not a wrapper around Claude, Codex, ChatGPT, Cursor, or Gemini.
 - This repository is not a LangGraph project, although LangGraph may become one supported runtime.
@@ -75,13 +74,17 @@ The project should make assistant behavior portable in the same way operating sy
 
 ## Core Concepts
 
+- **Capability** is a discoverable unit of possible behavior that can be selected, composed, constrained, and reviewed.
 - **Skills** are reusable capability modules that describe when and how an assistant should perform specialized work.
+- **Providers** are explicit source boundaries for candidate information, metadata, or capability descriptions.
 - **Memory** is structured, scoped context that can be retrieved, validated, updated, and forgotten.
 - **Context Layer** is the proposed boundary for composing provider output into relevant, prioritized, filtered, and budgeted task context.
 - **Planner** is the decision layer that turns goals, constraints, context, and available capabilities into an executable path.
-- **Graph** is the optional orchestration model for representing tasks, dependencies, states, and transitions.
+- **Artifacts** are produced or inspected objects that can be traced, reviewed, accepted, revised, rejected, recorded, or considered for memory update.
 - **Review** is the quality layer that checks outputs against requirements, risks, tests, and principles.
 - **Adapters** connect the core concepts to assistants, models, tools, and workflow engines.
+
+Graph-based orchestration remains a future specification area, not a Phase 2.5 foundation entity.
 
 ## Repository Structure
 
@@ -89,6 +92,10 @@ The project should make assistant behavior portable in the same way operating sy
 .
 ├── docs/              # Design documents and conceptual guides
 │   └── rfcs/          # Request For Comments design proposals
+├── spec/              # Canonical Foundation Specification
+├── reference/         # Canonical reference behavior model
+├── interfaces/        # Language-agnostic runtime interface contracts
+├── runtime/           # Minimal framework-independent Python reference runtime
 ├── skills/            # Future skill specifications and examples
 ├── memory/            # Future memory schemas, policies, and examples
 ├── graph/             # Future graph and workflow specifications
@@ -105,13 +112,30 @@ The project should make assistant behavior portable in the same way operating sy
 
 - **M1: Project Design** - establish the vision, architecture, principles, roadmap, and contribution conventions.
 - **M2: Architecture and RFC Process** - establish RFC governance and begin core specification proposals such as the Context Layer.
-- **M3: Validation Framework** - add conformance tests and documentation checks for core specifications.
-- **M4: Reference Runtime** - implement a minimal runtime that executes the specifications without binding the project to one assistant.
-- **M5: Assistant Adapters** - add adapters for selected host assistants and tools.
-- **M6: Ecosystem and Governance** - mature the project for community extension, versioning, compatibility, and governance.
+- **M2.5: Foundation Specification** - define canonical vocabulary, entity contracts, relationships, lifecycles, and immutable principles.
+- **M3: Reference Model** - define canonical behavior for execution lifecycle, context building, planning, review, memory, providers, and artifacts.
+- **M4: Reference Interfaces** - define language-agnostic runtime contracts for capabilities, skills, context providers, memory, planning, review, execution, and artifacts.
+- **M5: Reference Runtime** - implement a minimal framework-independent Python runtime without LangGraph or LLM provider dependencies.
+- **M6: Validation Framework** - add conformance tests and documentation checks for core specifications and runtime behavior.
+- **M7: Assistant Adapters** - add adapters for selected host assistants and tools.
+- **M8: Ecosystem and Governance** - mature the project for community extension, versioning, compatibility, and governance.
+
+## Specification
+
+The canonical system definition lives in [spec/](spec/). Documentation explains the system; the specification defines the system.
+
+The Reference Model lives in [reference/](reference/). Reference Interfaces live in [interfaces/](interfaces/). Future implementations must conform to the specification and supported interfaces or clearly declare non-conformance.
+
+## Runtime
+
+The first Reference Runtime lives in [runtime/](runtime/).
+
+It is intentionally minimal and framework-independent. It implements the canonical lifecycle with replaceable Python components and does not depend on LangGraph, external orchestration libraries, or an LLM provider.
+
+The Runtime Kernel lives in [runtime/kernel/](runtime/kernel/). It is the canonical execution core for registration, discovery, dependency resolution, lifecycle orchestration, dispatch, and interface validation.
 
 ## Current Status
 
-Milestone 1 focuses on project design only.
+The project now has architecture, specification, reference behavior, reference interfaces, and a minimal reference runtime.
 
-There is no AI logic, no LangGraph integration, no runtime, no generated code, and no implementation layer yet. The priority is to make the architecture strong enough that future implementation work has a stable foundation.
+There is still no LangGraph integration, production runtime, generated code, assistant adapter, or LLM provider dependency.

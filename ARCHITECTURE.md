@@ -2,10 +2,14 @@
 
 Harry AI OS is designed as a cognitive operating layer for AI assistants. Its architecture is specification-first: the repository should define stable concepts, contracts, and validation rules before it defines runtimes or integrations.
 
+The canonical system definition lives in [spec/](spec/). Documents under [docs/](docs/) explain the system; specifications under [spec/](spec/) define the system; [reference/](reference/) defines canonical behavior; [interfaces/](interfaces/) defines runtime-facing contracts.
+
 The most important architectural decision is separation of concerns:
 
 - the **core specification** defines what the system means
-- **capability modules** define reusable behavior
+- **capabilities** define discoverable units of possible behavior
+- **skills** define documented procedural capabilities
+- **providers** define explicit source boundaries
 - the **context layer** defines how task-relevant information is selected, prioritized, filtered, compressed, and injected
 - **runtime adapters** connect those capabilities to specific assistants and tools
 - **validation** proves that capabilities behave as documented
@@ -38,7 +42,7 @@ No assistant, model provider, or workflow engine owns the architecture.
                                │
 ┌──────────────────────────────▼──────────────────────────────┐
 │ Cognitive Core Specification                                 │
-│ Context, skills, memory, planner, graph, review, principles   │
+│ Capability, skill, provider, context, memory, planner, artifact, review │
 └──────────────────────────────┬──────────────────────────────┘
                                │
 ┌──────────────────────────────▼──────────────────────────────┐
@@ -54,23 +58,60 @@ No assistant, model provider, or workflow engine owns the architecture.
 
 The stack is intentionally not a strict dependency chain. For example, a simple assistant may use skills and memory conventions without using a graph runtime. A mature implementation may use the full planner, graph, review, and validation layers.
 
-## Core Specification
+## Foundation Specification
 
-The core specification defines the vocabulary and contracts of the operating system.
+The Foundation Specification defines the vocabulary and contracts of the operating system.
 
-It should eventually answer:
+It defines:
 
+- What is a capability?
 - What is a skill?
+- What is a provider?
 - What is memory?
 - What is context?
 - How is context assembled from providers?
 - What is a plan?
-- What is a graph node or transition?
+- What is an artifact?
 - What must review verify?
-- How does an assistant decide which capability to use?
-- How does a runtime prove conformance?
+- What is an adapter?
+- How do entities relate?
+- How does a runtime declare conformance?
 
-The core specification should remain small. It should define stable boundaries and extension points rather than every possible implementation detail.
+The Foundation Specification should remain stable. It defines boundaries and extension points rather than runtime implementation details.
+
+The current specification entry point is [spec/README.md](spec/README.md).
+
+## Reference Model
+
+The Reference Model defines how conforming implementations should behave while preserving the Foundation Specification.
+
+It describes lifecycle behavior such as Goal interpretation, Capability Discovery, Skill Selection, Provider Resolution, Context Assembly, Planning, Execution, Artifact Generation, Review, Memory Update, and Completion.
+
+The Reference Model is not a runtime, API, graph design, storage design, or implementation plan. The current reference entry point is [reference/README.md](reference/README.md).
+
+## Reference Interfaces
+
+Reference Interfaces define the contracts that conforming runtimes must implement or explicitly declare unsupported.
+
+They are language-agnostic and do not define programming APIs, methods, schemas, storage, or file formats. They bind runtimes to the Core Model and Reference Model without prescribing implementation.
+
+The interface entry point is [interfaces/README.md](interfaces/README.md).
+
+## Reference Runtime
+
+The Reference Runtime is the first canonical implementation of the Foundation Specification, Reference Model, and Reference Interfaces.
+
+It is intentionally minimal, framework-independent, and written in plain Python. It does not use LangGraph, external orchestration libraries, or LLM provider integrations.
+
+The runtime entry point is [runtime/README.md](runtime/README.md).
+
+## Runtime Kernel
+
+The Runtime Kernel is the canonical execution core shared by future runtime implementations.
+
+It owns entity registration, capability discovery, dependency resolution, lifecycle orchestration, execution dispatching, and interface validation. It does not own provider internals, memory storage, planning algorithms, review policy, LangGraph integration, or LLM calls.
+
+The kernel entry point is [runtime/kernel/README.md](runtime/kernel/README.md).
 
 ## RFC Process
 
@@ -99,11 +140,19 @@ It should answer:
 
 The Context Layer is not a memory store, not a planner, and not a prompt template. It is the layer that turns candidate information into a controlled context package for planning, execution, or review.
 
-This concept is currently proposed in [RFC-0001: Context Layer](docs/rfcs/RFC-0001-context-layer.md). Until the RFC is accepted, the Context Layer should be treated as an architectural candidate rather than a finalized contract.
+The Foundation Specification defines Context as a canonical entity. [RFC-0001: Context Layer](docs/rfcs/RFC-0001-context-layer.md) remains Draft and discusses whether the project should accept a dedicated Context Layer or Context Assembly boundary around that entity.
+
+Until the RFC is accepted, Context is canonical, but the exact layer mechanics for provider composition, token budget, filtering, compression, and injection remain under discussion.
+
+## Capabilities
+
+A Capability is a discoverable unit of possible behavior that can be selected, composed, constrained, and reviewed.
+
+Capability is broader than Skill. This distinction prevents Skill from becoming a catch-all for tools, procedures, policies, and runtime actions.
 
 ## Skills
 
-Skills are reusable capability modules. A skill should describe a specialized behavior that can be loaded by an assistant when a task matches its scope.
+Skills are documented Capabilities. A skill should describe a specialized behavior that can be loaded by an assistant when a task matches its scope.
 
 A mature skill should include:
 
@@ -118,6 +167,12 @@ A mature skill should include:
 Skills should not be giant prompts. They should be structured specifications that assistants and runtimes can interpret consistently.
 
 Skill guidance may later be injected through the Context Layer, but skill selection and skill execution should not be hidden inside ad hoc prompt assembly.
+
+## Providers
+
+Providers supply candidate information, metadata, or capability descriptions through explicit contracts.
+
+Providers do not decide final Context inclusion unless a Context policy grants that role. This separation prevents repository files, memory systems, skill registries, or tool outputs from injecting themselves invisibly.
 
 ## Memory
 
@@ -189,6 +244,12 @@ Review should eventually support:
 - assistant collaboration quality
 
 Review is not only final QA. It should be available before, during, and after work.
+
+## Adapters
+
+Adapters translate canonical entities into host-specific or runtime-specific interfaces.
+
+Adapters must preserve entity semantics. They may render Context, Plans, Skills, Memory-derived information, and Review findings for a host environment, but they must not redefine those entities.
 
 ## Future LangGraph Integration
 
