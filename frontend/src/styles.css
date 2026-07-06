@@ -1,0 +1,269 @@
+:root {
+  --bg: #0f1420;
+  --panel: #1a2130;
+  --panel-2: #222b3d;
+  --text: #e6ebf5;
+  --muted: #8a97ad;
+  --accent: #5b8cff;
+  --ok: #2ecc71;
+  --warn: #f5a623;
+  --border: #2c3648;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.panel h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 20px 0 8px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 11px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.row input {
+  margin-top: 0;
+}
+
+button {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.ghost {
+  background: transparent;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  margin-left: 6px;
+}
+
+.tag.ok {
+  background: rgba(46, 204, 113, 0.15);
+  color: var(--ok);
+}
+
+.tag.off {
+  background: rgba(138, 151, 173, 0.15);
+  color: var(--muted);
+}
+
+.badge {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.badge.ok {
+  background: rgba(46, 204, 113, 0.15);
+  color: var(--ok);
+}
+
+.badge.warn {
+  background: rgba(245, 166, 35, 0.15);
+  color: var(--warn);
+}
+
+.error {
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.4);
+  color: #ff9a8f;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.trace {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid var(--border);
+}
+
+.trace li {
+  padding: 4px 0 4px 16px;
+  position: relative;
+}
+
+.trace li::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.trace .stage {
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.trace .msg {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.list-block {
+  margin: 6px 0;
+}
+
+.list-label {
+  font-weight: 600;
+}
+
+.list-block ul,
+.list-block ol {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.artifact {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.artifact-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-size: 13px;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.raw {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+  max-height: 360px;
+  overflow: auto;
+}
+
+details summary {
+  cursor: pointer;
+  color: var(--muted);
+  margin-top: 16px;
+}

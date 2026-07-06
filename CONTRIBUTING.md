@@ -14,6 +14,8 @@ This project is being designed as an open-source framework for reusable AI assis
 ├── reference/         # Canonical reference behavior model
 ├── interfaces/        # Language-agnostic runtime interface contracts
 ├── runtime/           # Minimal framework-independent Python reference runtime
+├── runtimes/          # Optional runtime implementations
+├── engines/           # Optional intelligent engine components
 ├── skills/            # Future skill specifications
 ├── memory/            # Future memory specifications and examples
 ├── graph/             # Future graph and workflow specifications

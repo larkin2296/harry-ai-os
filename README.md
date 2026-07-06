@@ -97,6 +97,9 @@ Graph-based orchestration remains a future specification area, not a Phase 2.5 f
 ├── interfaces/        # Language-agnostic runtime interface contracts
 ├── runtime/           # Minimal framework-independent Python reference runtime
 ├── runtimes/          # Graph-backed runtime implementations (LangGraph)
+├── engines/           # Optional intelligent engine components
+├── app/               # FastAPI backend for the web application
+├── frontend/          # React + Vite single-page web UI
 ├── skills/            # Future skill specifications and examples
 ├── memory/            # Future memory schemas, policies, and examples
 ├── graph/             # Portable graph contract for graph-backed runtimes
@@ -146,6 +149,46 @@ pytest
 
 ## Current Status
 
-The project now has architecture, specification, reference behavior, reference interfaces, a minimal reference runtime, a portable graph contract, and a LangGraph runtime verified by parity tests against the reference runtime.
+The project now has architecture, specification, reference behavior, reference interfaces, a minimal reference runtime, a portable graph contract, a LangGraph runtime, and optional LLM-backed engine components for Claude and Codex/OpenAI.
 
-There is still no LLM provider dependency, production runtime, generated code, or assistant adapter. LLM-backed engine components are planned for M7 and M8.
+There is still no required LLM provider dependency, production runtime, generated code, or assistant adapter. LLM-backed engine components live behind optional extras and remain replaceable components.
+
+## LLM Engine Components
+
+Optional LLM-backed components live in [engines/](engines/). They implement the same planner, execution, and review interfaces used by the reference and LangGraph runtimes.
+
+Install optional Claude support with:
+
+```bash
+pip install -e ".[claude,dev]"
+```
+
+Install optional Codex/OpenAI support with:
+
+```bash
+pip install -e ".[codex,dev]"
+```
+
+The base runtime remains dependency-free.
+
+## Web Application
+
+A browser UI lets users configure API keys, choose a runtime and engine, run a goal, and inspect the full lifecycle result without touching Python or the shell. It is a FastAPI backend ([app/](app/)) plus a React + Vite single-page frontend ([frontend/](frontend/)).
+
+Install every Python dependency the app needs with the `app` extra, build the frontend once, then launch:
+
+```bash
+pip install -e ".[app,dev]"
+nvm use                 # uses Node 20+ from .nvmrc; Node 22 is also supported
+cd frontend && npm install && npm run build && cd ..
+python -m app            # serves the UI and API at http://127.0.0.1:8000
+```
+
+For frontend development, run the backend and the Vite dev server separately (the dev server proxies `/api` to the backend, so there is no CORS to configure):
+
+```bash
+uvicorn app.server:app --reload      # terminal 1
+cd frontend && npm run dev           # terminal 2
+```
+
+API keys entered in the UI are stored in a gitignored local file (`.harry-ai-os/config.json`, `0600` permissions) and are never returned to the browser. The `default` engine needs no key and runs a fully deterministic lifecycle; the `claude` and `codex` engines require their respective keys.

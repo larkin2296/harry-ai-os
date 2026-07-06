@@ -135,4 +135,5 @@ Numbers are assigned when an RFC is opened, not when it is accepted.
 | --- | --- | --- |
 | [RFC-0001](RFC-0001-context-layer.md) | Context Layer | Draft |
 | [RFC-0002](RFC-0002-langgraph-runtime.md) | Portable Graph Contract and LangGraph Runtime | Accepted |
-
+| [RFC-0003](RFC-0003-llm-engine-components.md) | LLM Engine Components | Accepted |
+| [RFC-0004](RFC-0004-codex-engine-components.md) | Codex Engine Components | Accepted |

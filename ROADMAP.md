@@ -161,7 +161,7 @@ Success criteria:
 
 ## M6: LangGraph Runtime
 
-Status: current milestone.
+Status: complete.
 
 Purpose: prove that the Runtime Kernel and the canonical lifecycle are portable across orchestration engines by implementing the first graph-backed runtime.
 
@@ -183,11 +183,14 @@ Success criteria:
 
 ## M7: Claude Runtime
 
+Status: complete.
+
 Purpose: introduce the first LLM-backed engine components using the Claude API.
 
 Planned work:
 
-- open RFC-0003 for LLM-backed engine components
+- accept RFC-0003 for LLM-backed engine components
+- create provider-neutral LLM engine scaffolding under `engines/common/`
 - implement ClaudePlanner, ClaudeExecutionEngine, and ClaudeReviewEngine against the existing IPlanner, IExecutionEngine, and IReviewEngine contracts
 - expose the Anthropic SDK as an optional dependency
 - verify the components work unchanged in both the reference runtime and the LangGraph runtime
@@ -198,14 +201,17 @@ Success criteria:
 - intelligence lives in replaceable components, not in runtimes or the kernel
 - the same components plug into both runtimes without modification
 - no component becomes mandatory and no provider lock-in is introduced
+- the base runtime keeps its zero-dependency guarantee
 
 ## M8: Codex Runtime
+
+Status: complete.
 
 Purpose: prove provider independence by implementing the same engine components against a second model provider.
 
 Planned work:
 
-- open RFC-0004 for the Codex engine components
+- accept RFC-0004 for the Codex engine components
 - implement CodexPlanner, CodexExecutionEngine, and CodexReviewEngine using the OpenAI SDK as an optional dependency
 - reuse the component patterns, tests, and examples established in M7
 
@@ -213,6 +219,7 @@ Success criteria:
 
 - two independent LLM providers power the same contracts interchangeably
 - switching providers requires configuration, not architecture changes
+- OpenAI SDK usage stays isolated to `engines/codex/`
 
 ## M9: Assistant Adapters
 

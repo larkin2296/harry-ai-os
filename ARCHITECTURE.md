@@ -113,6 +113,16 @@ It owns entity registration, capability discovery, dependency resolution, lifecy
 
 The kernel entry point is [runtime/kernel/README.md](runtime/kernel/README.md).
 
+## LLM Engine Components
+
+LLM-backed intelligence lives in replaceable engine components under [engines/](engines/).
+
+These components implement existing interfaces such as `IPlanner`, `IExecutionEngine`, and `IReviewEngine`. Runtimes consume them through the same contracts used by deterministic default components.
+
+The provider-neutral layer in `engines/common/` owns prompt construction, JSON response parsing, and shared component behavior. Provider-specific packages such as `engines/claude/` and `engines/codex/` only adapt SDK calls to the `ChatClient` contract.
+
+This keeps orchestration in runtimes and intelligence in components. Switching model providers should not require changes to the Runtime Kernel, Reference Runtime, LangGraph Runtime, core models, or reference interfaces.
+
 ## RFC Process
 
 Major architectural changes should move through the RFC process before implementation.
